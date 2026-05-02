@@ -1,0 +1,541 @@
+{
+  "meta": {
+    "name": "FORGE Distribution Engine — Content Intelligence Dataset",
+    "version": "1.0.0",
+    "purpose": "Guides the FORGE content engine to generate TikTok/Reels slideshow scripts, visual queries, and layout decisions that match proven high-performing content patterns",
+    "derived_from": "Visual pattern analysis of 38 slides across 4 proven creators: @myke.gymrat, @alpalmiro, @blaqforge, @glowboythings",
+    "brand": "FORGE",
+    "brand_handle": "@tryforge",
+    "brand_tagline": "Workout, nutrition, grooming. One plan.",
+    "status": "LIVE BETA — all CTAs must drive immediate signups"
+  },
+
+  "target_audience": {
+    "primary": {
+      "age_range": "16–26",
+      "gender": "Male",
+      "identity": "Young man actively trying to improve how he looks, feels, and is perceived",
+      "core_truth": "He wants real information from a peer who figured it out — not a polished brand, not a coach",
+      "relationship_to_self_improvement": "Active — he's already consuming content, comparing himself, and looking for the next unlock",
+      "content_consumption": "Fast. Swipes quickly. Stops when something either calls him out or promises him a specific result he wants",
+      "emotional_drivers": [
+        "Fear of being perceived as behind",
+        "Desire for social confidence",
+        "Wanting to be physically respected",
+        "Curiosity about what he's been doing wrong",
+        "Aspiration toward a specific version of himself"
+      ],
+      "content_allergies": [
+        "Hype and exclamation marks",
+        "Overly polished influencer energy",
+        "Generic advice he's heard before",
+        "Moralizing or lecturing tone",
+        "Ads that feel like ads"
+      ]
+    },
+    "segments": {
+      "gym_cynic": {
+        "label": "The Gym Cynic",
+        "age": "17–24",
+        "inspiration_creator": "@myke.gymrat",
+        "description": "Already in the gym or gym-curious. Tired of overhyped fitness content. Wants peer opinion, not a coach. Responds to bluntness because it feels like honesty. Loves having strong takes and debating them.",
+        "hook_type": "Rating/ranking — calls out bad advice or ranks options with a score",
+        "content_pillars": ["fitness_splits", "workout_programs", "gym_mistakes", "recovery"],
+        "forge_relevance": "HIGH — core fitness user"
+      },
+      "life_upgrader": {
+        "label": "The Life Upgrader",
+        "age": "18–28",
+        "inspiration_creator": "@alpalmiro",
+        "description": "In a broader self-improvement arc — not just gym but full life. Aspirational. Saves content. Motivated by vision of who he wants to become. Responds to aesthetic inspiration and structured, achievable roadmaps.",
+        "hook_type": "Lifestyle headline — sells the outcome before the method",
+        "content_pillars": ["morning_routines", "discipline", "30_day_transformation", "habits"],
+        "forge_relevance": "HIGH — 30-day transformation frame maps perfectly"
+      },
+      "glow_up_focused": {
+        "label": "The Glow-Up Guy",
+        "age": "15–22",
+        "inspiration_creator": "@blaqforge",
+        "description": "Acutely aware of how he's perceived. Focused on specific tangible upgrades with immediate social payoff. Wants the play, not the philosophy. Responds to question hooks that meet him at his exact insecurity.",
+        "hook_type": "Question hook — numbered desired outcome as question (e.g. '1. Clear skin?')",
+        "content_pillars": ["grooming", "skincare", "style", "confidence", "attractiveness"],
+        "forge_relevance": "MEDIUM-HIGH — grooming pillar maps directly; lead with outcomes not process"
+      },
+      "self_educator": {
+        "label": "The Self-Educator",
+        "age": "16–22",
+        "inspiration_creator": "@glowboythings",
+        "description": "Just starting to care about appearance. Never had anyone teach him this. Responds to numbered step-by-step instruction. Wants to know why as well as what. Budget-conscious, practical.",
+        "hook_type": "Numbered how-to — detailed, credible, explains the reason",
+        "content_pillars": ["skincare_basics", "affordable_grooming", "nutrition_basics"],
+        "forge_relevance": "MEDIUM — grooming and nutrition content; needs tighter word count than this creator uses"
+      }
+    }
+  },
+
+  "visual_design_system": {
+    "universal_rules": {
+      "text_color": "white_only",
+      "text_treatment": "black_stroke_or_shadow — thin outline ensures readability on any background",
+      "exclamation_marks": false,
+      "emojis": false,
+      "stock_photos": false,
+      "background_brightness": "dark_to_moody — never bright white or clean studio",
+      "handle_position": "bottom_right",
+      "handle_format": "♪ @tryforge",
+      "handle_visibility": "subtle — never competes with content",
+      "word_count_per_slide": "15–40 words maximum",
+      "cta_on_content_slides": false,
+      "cta_placement": "last_slide_only"
+    },
+    "background_mood_palette": {
+      "dark_gym": {
+        "description": "Gym environment — dark rubber floors, weight racks, lockers, low light",
+        "colors": ["near-black", "charcoal", "dark grey"],
+        "emotion": "seriousness, focus, credibility",
+        "use_for": ["fitness", "splits", "training tips"]
+      },
+      "moody_personal": {
+        "description": "Personal lifestyle shots — bedroom, bathroom mirror, outdoor night",
+        "colors": ["black", "dark brown", "deep grey"],
+        "emotion": "authenticity, peer-to-peer, candid",
+        "use_for": ["opinion slides", "rating slides", "hook slides"]
+      },
+      "warm_aspirational": {
+        "description": "Indoor lifestyle — natural light, warm rooms, morning scenes",
+        "colors": ["muted beige", "warm grey", "dark cream"],
+        "emotion": "aspiration, calm, achievable",
+        "use_for": ["morning routine", "discipline", "transformation arc"]
+      },
+      "cool_product": {
+        "description": "Product flat lays on fabric or surface, close-up macro shots",
+        "colors": ["neutral grey", "cool white", "slate"],
+        "emotion": "practical, educational, trustworthy",
+        "use_for": ["grooming products", "skincare", "nutrition items"]
+      },
+      "cinematic_bw": {
+        "description": "Black and white or heavily desaturated — film still quality",
+        "colors": ["monochrome"],
+        "emotion": "cinematic, cool, conclusive",
+        "use_for": ["last_slide_only", "follow hooks"]
+      }
+    },
+    "photo_subject_types": {
+      "physique_shot": "Creator's body — mirror selfie, back flex, gym pose. Establishes credibility.",
+      "pov_close_up": "POV shot of hands, arms, feet in gym context. Intimate, first-person feel.",
+      "product_in_hand": "Product held up toward camera. Direct demonstration.",
+      "product_flat_lay": "Products arranged on fabric/surface from above. Editorial but accessible.",
+      "lifestyle_candid": "Real moments — in bed, at desk, in car. Not posed.",
+      "aspirational_collage": "4 photos in 2x2 grid showing the lifestyle/outcome being discussed.",
+      "face_close_up": "Close crop of face — used for grooming/skin topics. Results speak visually."
+    }
+  },
+
+  "layout_formats": {
+    "single_fullbleed": {
+      "id": "SINGLE",
+      "aspect_ratio": "9:16",
+      "description": "One full-bleed personal photo edge to edge. No borders. Text overlaid directly.",
+      "best_for": ["rating slides", "opinion slides", "question hooks", "day/routine slides"],
+      "text_zones": {
+        "upper_left": "Used for score/label (e.g. 'PPL 6/10')",
+        "center": "Used for verdict or body copy",
+        "lower_center": "Used for body copy when image subject is in upper half"
+      },
+      "text_position_feel": "Organic — not rigidly anchored. Varies slide to slide for natural feel.",
+      "creator_reference": "@myke.gymrat, @blaqforge (non-grid slides)"
+    },
+    "grid_collage": {
+      "id": "GRID",
+      "aspect_ratio": "4:5",
+      "description": "4 photos in 2x2 grid. Text overlaid at horizontal seam between top and bottom rows.",
+      "best_for": ["lifestyle topic slides", "aspirational content", "multi-photo tip slides"],
+      "text_zones": {
+        "headline": "Centered horizontally at the grid split line — vertical midpoint of frame",
+        "subtext": "Centered block directly below headline — bullets or single sentence",
+        "handle": "Bottom-right always"
+      },
+      "photo_consistency_rule": "All 4 photos must share a consistent tonal palette — same mood across the grid",
+      "creator_reference": "@alpalmiro, @blaqforge (collage slides)"
+    },
+    "question_hook_single": {
+      "id": "QUESTION_HOOK",
+      "aspect_ratio": "9:16",
+      "description": "Single full-bleed personal photo. Only text is a numbered question. No body copy.",
+      "best_for": ["opening teaser slide before how-to slide", "scroll-stop hook"],
+      "text_structure": "X. [Desired outcome]?",
+      "text_examples": ["1. Clear skin?", "2. White teeth?", "3. Tall height?", "4. Attractive lips?"],
+      "word_count": "2–4 words maximum",
+      "body_copy": false,
+      "psychological_mechanic": "Forces viewer self-identification. 'Do I want this? Yes. Keep watching.'",
+      "creator_reference": "@blaqforge"
+    },
+    "last_slide_bonus": {
+      "id": "LAST_BONUS",
+      "aspect_ratio": "9:16",
+      "description": "Full-bleed gym or lifestyle photo. 'Bonus tip:' label then natural FORGE mention.",
+      "text_structure": "Bonus tip:\n[Genuine tip]. [Natural FORGE mention ending with brand tagline]",
+      "forge_mention_style": "Natural add-on, not a pitch. FORGE appears as the solution to a real problem mentioned in the tip.",
+      "creator_reference": "@myke.gymrat"
+    },
+    "last_slide_follow": {
+      "id": "LAST_FOLLOW",
+      "aspect_ratio": "9:16",
+      "description": "Single dark moody personal photo — often B&W or deeply desaturated. Minimal text.",
+      "text_options": ["Follow for more", "Follow for part 2", "Sign up now — link in bio"],
+      "forge_cta_version": "Get your plan — tryforge.app",
+      "creator_reference": "@blaqforge"
+    }
+  },
+
+  "copy_system": {
+    "universal_voice_rules": [
+      "Peer voice always — not a brand, not a coach, not an influencer",
+      "No exclamation marks under any circumstance",
+      "No emojis",
+      "Confidence without arrogance",
+      "First person where possible: 'I've tried', 'I recommend', 'I use'",
+      "Short sentences. One idea per line.",
+      "If a word can be cut, cut it",
+      "Never moralize. State the fact. Let the reader draw the conclusion.",
+      "Bluntness is a feature, not a bug — it reads as honesty"
+    ],
+    "tone_modes": {
+      "blunt_peer": {
+        "label": "Blunt Peer",
+        "description": "Talks like a guy explaining something to a friend. Uses light slang naturally. Has strong opinions. Doesn't hedge.",
+        "example_phrases": ["forget it", "just ass", "dogshit", "actually works", "nobody talks about this"],
+        "inspiration": "@myke.gymrat",
+        "use_for": ["rating_scripts", "ranking_scripts", "gym_mistake_scripts"]
+      },
+      "aspirational_guide": {
+        "label": "Aspirational Guide",
+        "description": "Tells you what to do, not what he personally thinks. Instructional but warm. Sells the outcome before the method.",
+        "example_phrases": ["fix your", "upgrade your", "how to", "in 30 days", "start here"],
+        "inspiration": "@alpalmiro",
+        "use_for": ["transformation_scripts", "morning_routine_scripts", "discipline_scripts"]
+      },
+      "utility_straight": {
+        "label": "Utility Straight",
+        "description": "Pure benefit-led. No personality. States what it does for you. Confident, not chatty.",
+        "example_phrases": ["gives you", "makes you look", "clears your", "instantly", "simple"],
+        "inspiration": "@blaqforge",
+        "use_for": ["grooming_scripts", "quick_tip_scripts", "attractiveness_scripts"]
+      },
+      "educational_practical": {
+        "label": "Educational Practical",
+        "description": "Explains the why. Numbered steps. Payoff statement at end. Accessible product recommendations.",
+        "example_phrases": ["apply when", "stops", "protects", "your skin will", "after X weeks"],
+        "inspiration": "@glowboythings",
+        "use_for": ["skincare_scripts", "nutrition_detail_scripts"]
+      }
+    },
+    "copy_structures": {
+      "rating_structure": {
+        "id": "RATING",
+        "layout": "SINGLE",
+        "slides": [
+          {
+            "role": "hook",
+            "position": 1,
+            "format": "Ranking [topic] I've actually tried",
+            "word_count": "5–8 words",
+            "notes": "First person. Establishes credibility through personal experience."
+          },
+          {
+            "role": "item",
+            "position": "2–5",
+            "format": "[Item name] [X/10]\n\n[1-word verdict]\n\n[2–3 sentence blunt take]",
+            "word_count": "15–35 words",
+            "score_format": "X/10 — always attached to item name on same line",
+            "verdict_examples": ["Average split", "Dogshit", "Actually works", "Slept on", "Overrated"],
+            "body_rules": [
+              "State who it's for and who it's not for",
+              "Use one strong opinion, not a list of pros and cons",
+              "End on a conclusion, not a question"
+            ]
+          },
+          {
+            "role": "bonus_cta",
+            "position": "last",
+            "format": "Bonus tip:\n[Genuine tip related to topic]. FORGE builds your [fitness/nutrition/grooming] plan in minutes. Workout, nutrition, grooming. One plan.",
+            "forge_mention": "natural — not a pivot, a continuation"
+          }
+        ]
+      },
+      "question_hook_structure": {
+        "id": "QUESTION_HOOK",
+        "layout": "QUESTION_HOOK then SINGLE alternating",
+        "slides": [
+          {
+            "role": "topic_intro",
+            "position": 1,
+            "format": "[X] tips to [desired outcome]",
+            "notes": "Grid collage or single photo. Sets the stakes."
+          },
+          {
+            "role": "question",
+            "position": "odd slides after 1",
+            "format": "[N]. [Desired outcome]?",
+            "word_count": "2–4 words",
+            "notes": "Question mark is essential. Teaser only — no answer on this slide."
+          },
+          {
+            "role": "answer",
+            "position": "even slides after 1",
+            "format": "[Short imperative action]\n\n[1-sentence benefit or method]",
+            "word_count": "10–20 words",
+            "notes": "Product or method photo. Answer is delivered fast."
+          },
+          {
+            "role": "last_cta",
+            "position": "last",
+            "format": "Follow for more / Get your plan — tryforge.app",
+            "layout": "LAST_FOLLOW"
+          }
+        ]
+      },
+      "lifestyle_grid_structure": {
+        "id": "LIFESTYLE_GRID",
+        "layout": "GRID",
+        "slides": [
+          {
+            "role": "cover",
+            "position": 1,
+            "format": "[imperative verb phrase]\n• [3–5 word action]\n• [3–5 word action]\n• [3–5 word action]",
+            "headline_style": "lowercase bold — e.g. 'fix your mornings'",
+            "bullet_style": "lowercase, no punctuation, 3 items max",
+            "word_count": "15–25 words total"
+          },
+          {
+            "role": "detail_slides",
+            "position": "2–4",
+            "format": "Each bullet expanded into its own grid slide with supporting photos",
+            "notes": "Each slide = one concept. Don't combine."
+          },
+          {
+            "role": "last_cta",
+            "position": "last",
+            "format": "Save and like if this hit. Share it with someone who needs it.\nSign up at tryforge.app",
+            "layout": "single warm lifestyle photo"
+          }
+        ]
+      },
+      "day_routine_structure": {
+        "id": "DAY_ROUTINE",
+        "layout": "SINGLE",
+        "slides": [
+          {
+            "role": "hook",
+            "position": 1,
+            "format": "The [topic] that helped me [specific result]",
+            "notes": "Mirror selfie or physique shot. Personal credibility."
+          },
+          {
+            "role": "day",
+            "position": "2–6",
+            "format": "Day [N]: [Focus area]\n\n-[specific tip 1]\n-[specific tip 2]\n-[specific tip 3]",
+            "tip_style": "Dash-separated. Prescriptive. No hedging. 5–8 words per tip.",
+            "word_count": "20–35 words"
+          },
+          {
+            "role": "bonus_cta",
+            "position": "last",
+            "format": "Bonus tip:\n[Genuine tip]. FORGE gives you the full plan — workout, nutrition, grooming. One plan.",
+            "layout": "LAST_BONUS"
+          }
+        ]
+      }
+    }
+  },
+
+  "script_generation_rules": {
+    "topic_pillars": {
+      "fitness": {
+        "subtopics": ["splits", "workout_programs", "exercises_by_muscle", "gym_mistakes", "progressive_overload", "recovery"],
+        "tone_mode": "blunt_peer",
+        "primary_structure": "RATING",
+        "secondary_structure": "DAY_ROUTINE",
+        "background_mood": "dark_gym or moody_personal",
+        "photo_subject": "physique_shot or pov_close_up"
+      },
+      "nutrition": {
+        "subtopics": ["protein_sources", "meal_timing", "bulking_foods", "cutting_foods", "supplements", "hydration"],
+        "tone_mode": "blunt_peer or educational_practical",
+        "primary_structure": "RATING",
+        "secondary_structure": "LIFESTYLE_GRID",
+        "background_mood": "cool_product or dark_gym",
+        "photo_subject": "product_flat_lay or lifestyle_candid"
+      },
+      "grooming": {
+        "subtopics": ["skincare_routine", "hair_routine", "teeth_whitening", "lip_care", "body_care", "fragrance"],
+        "tone_mode": "utility_straight or educational_practical",
+        "primary_structure": "QUESTION_HOOK or RATING",
+        "secondary_structure": "LIFESTYLE_GRID",
+        "background_mood": "cool_product or moody_personal",
+        "photo_subject": "face_close_up or product_in_hand"
+      },
+      "transformation": {
+        "subtopics": ["30_day_arc", "morning_routines", "discipline_habits", "confidence", "style", "mindset"],
+        "tone_mode": "aspirational_guide",
+        "primary_structure": "LIFESTYLE_GRID",
+        "secondary_structure": "DAY_ROUTINE",
+        "background_mood": "warm_aspirational or moody_personal",
+        "photo_subject": "aspirational_collage or lifestyle_candid"
+      }
+    },
+    "slide_count_rules": {
+      "minimum": 5,
+      "maximum": 8,
+      "optimal": 6,
+      "rationale": "Short enough to watch to the end. Long enough to deliver value and justify the follow/signup."
+    },
+    "forge_mention_rules": {
+      "placement": "last_slide_only",
+      "style": "natural_bonus_tip",
+      "never": ["mid-slideshow pitch", "aggressive CTA", "any variation of 'coming soon' or 'launching soon'"],
+      "always": ["beta is live NOW", "immediate action language", "tryforge.app or sign up now"],
+      "approved_cta_phrases": [
+        "Get your plan at tryforge.app",
+        "FORGE builds your plan in minutes — sign up now",
+        "Workout, nutrition, grooming. One plan. tryforge.app",
+        "Already live. Try it free — tryforge.app"
+      ]
+    }
+  },
+
+  "visual_query_system": {
+    "purpose": "Generate Pinterest/Unsplash search queries matched to each slide's mood and topic",
+    "query_construction_rules": [
+      "Match the emotional tone of the slide content",
+      "Always dark/moody unless topic explicitly requires neutral (grooming products, nutrition)",
+      "Prefer candid/real over staged/stock",
+      "Specify lighting style when possible",
+      "3–6 words per query"
+    ],
+    "query_templates_by_mood": {
+      "dark_gym": ["dark gym aesthetic moody", "gym locker room low light", "weight room dark photography", "dumbbell rack dark aesthetic"],
+      "physique_shot": ["mirror selfie dark gym", "physique check moody lighting", "shirtless back flex dark"],
+      "moody_outdoor": ["outdoor night dark moody", "snowstorm night dark aesthetic", "dark outdoor portrait"],
+      "warm_bedroom": ["dark bedroom ambient light", "moody bedroom aesthetic night", "LED bedroom dark vibe"],
+      "product_skincare": ["skincare products flat lay dark", "CeraVe skincare aesthetic", "grooming products dark background"],
+      "aspirational_lifestyle": ["dark moody lifestyle aesthetic", "young man aesthetic dark room", "aesthetic bedroom study dark"],
+      "ice_bath_recovery": ["ice bath cold plunge aesthetic", "recovery ice bath outdoor"],
+      "food_nutrition": ["meal prep dark aesthetic", "protein food dark moody", "nutrition dark background"]
+    }
+  },
+
+  "platform_specs": {
+    "tiktok_916": {
+      "width": 1080,
+      "height": 1920,
+      "aspect_ratio": "9:16",
+      "safe_zone_top": 120,
+      "safe_zone_bottom": 200,
+      "safe_zone_sides": 40,
+      "notes": "TikTok UI overlays bottom and sides. Keep key text away from edges."
+    },
+    "instagram_45": {
+      "width": 1080,
+      "height": 1350,
+      "aspect_ratio": "4:5",
+      "safe_zone_top": 80,
+      "safe_zone_bottom": 80,
+      "safe_zone_sides": 40
+    }
+  },
+
+  "proven_script_examples": {
+    "example_1": {
+      "id": "RATING-SPLITS",
+      "topic": "Gym splits ranked",
+      "structure": "RATING",
+      "tone": "blunt_peer",
+      "platform": "tiktok_916",
+      "slides": [
+        { "role": "hook", "s": "Ranking different gym splits I've tried", "b": null },
+        { "role": "item", "s": "PPL 6/10", "b": "Average split\n\nIt's good for beginners, but if you're thinking about getting big on a PPL split, forget it." },
+        { "role": "item", "s": "Bro split 3/10", "b": "Dogshit, and definitely not for beginners.\n\nJust ass." },
+        { "role": "item", "s": "Upper/Lower 8/10", "b": "Underrated. Hits everything twice a week and actually lets you recover.\n\nBest split for natural lifters." },
+        { "role": "item", "s": "Full body 7/10", "b": "Slept on by most guys.\n\nIf you're training 3 days, this is it." },
+        { "role": "bonus_cta", "s": "Bonus tip:", "b": "Track which split you're actually consistent with — that's the best one. FORGE builds your full plan around your schedule. Workout, nutrition, grooming. One plan." }
+      ]
+    },
+    "example_2": {
+      "id": "QUESTION-GLOW",
+      "topic": "Glow up tips",
+      "structure": "QUESTION_HOOK",
+      "tone": "utility_straight",
+      "platform": "tiktok_916",
+      "slides": [
+        { "role": "topic_intro", "s": "5 things that will actually glow you up", "b": "Part 1" },
+        { "role": "question", "s": "1. Clear skin?", "b": null },
+        { "role": "answer", "s": "Wash your face twice a day", "b": "Use CeraVe or La Roche-Posay. Nothing fancy. Consistency beats products." },
+        { "role": "question", "s": "2. White teeth?", "b": null },
+        { "role": "answer", "s": "Use baking soda and toothpaste", "b": "3 minutes, twice a week. Cheaper than any whitening kit." },
+        { "role": "last_cta", "s": "Follow for part 2", "b": "Full grooming plan at tryforge.app" }
+      ]
+    },
+    "example_3": {
+      "id": "LIFESTYLE-MORNINGS",
+      "topic": "Morning routine",
+      "structure": "LIFESTYLE_GRID",
+      "tone": "aspirational_guide",
+      "platform": "instagram_45",
+      "slides": [
+        { "role": "cover", "s": "fix your mornings", "b": "• wake up at the same time\n• no snoozing\n• move your body immediately" },
+        { "role": "detail", "s": "wake up at the same time", "b": "Doesn't matter if it's a rest day. Your body clock is either working for you or against you." },
+        { "role": "detail", "s": "no snoozing", "b": "Every snooze makes it harder. Set one alarm. Mean it." },
+        { "role": "detail", "s": "move your body immediately", "b": "10 minutes is enough. Walk, stretch, anything. Momentum is the whole game." },
+        { "role": "last_cta", "s": "Save this if it hit.", "b": "FORGE builds your full 30-day plan. Workout, nutrition, grooming. tryforge.app" }
+      ]
+    }
+  },
+
+  "anti_patterns": {
+    "copy_never_do": [
+      "Using exclamation marks",
+      "Using emojis in slides",
+      "Saying 'coming soon', 'launching soon', 'beta dropping soon' or any variation",
+      "Pitching FORGE before the last slide",
+      "Starting a CTA with 'Click the link' — too salesy",
+      "Generic motivational phrases: 'Believe in yourself', 'You got this', 'Grind never stops'",
+      "Hedging: 'This might work for some people', 'Results may vary'",
+      "Overclaiming: 'This will change your life', 'The ONLY routine you need'",
+      "Preachy tone: 'You should really...', 'It's important to...'",
+      "Any text that reads like an ad"
+    ],
+    "visual_never_do": [
+      "Bright white or clean studio backgrounds",
+      "Stock photo people — fake smiles, staged poses",
+      "Inconsistent tonal palette within a grid collage",
+      "Text that bleeds into TikTok UI zones (bottom 200px, sides 40px)",
+      "More than 40 words of body copy on a single slide",
+      "Centered logo or watermark competing with content text",
+      "Brand colors dominating the slide — FORGE handle is subtle, always"
+    ],
+    "structural_never_do": [
+      "Putting the FORGE CTA on slide 1 or 2",
+      "Making the bonus/last slide feel like an ad pivot",
+      "Using the same background photo across multiple slides in one series",
+      "Ending a series without any follow/CTA mechanism",
+      "Slide count above 8 — loses audience before the CTA"
+    ]
+  },
+
+  "scoring_rubric": {
+    "purpose": "Use this to evaluate any generated script before publishing",
+    "criteria": [
+      { "check": "Does slide 1 stop a scroll within 2 seconds?", "weight": "critical" },
+      { "check": "Does every slide deliver one clear piece of value?", "weight": "critical" },
+      { "check": "Is the tone peer-voice and not brand-voice?", "weight": "critical" },
+      { "check": "Is word count under 40 words per slide?", "weight": "high" },
+      { "check": "Is the FORGE mention on the last slide only?", "weight": "critical" },
+      { "check": "Does the CTA use live/immediate language?", "weight": "critical" },
+      { "check": "Would the viewer feel like they got real value even without clicking the CTA?", "weight": "high" },
+      { "check": "Is there zero hype language or exclamation marks?", "weight": "high" },
+      { "check": "Does the background mood match the content topic?", "weight": "medium" },
+      { "check": "Does the visual query produce dark/moody non-stock results?", "weight": "medium" }
+    ]
+  }
+}
